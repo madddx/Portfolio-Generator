@@ -1,0 +1,24 @@
+{
+  "id": "prism",
+  "name": "Prism",
+  "blurb": "Glass panes floating in 3D. The scene follows your cursor, the photo and cards tilt toward you.",
+  "released": "2026-11-23",
+  "order": 100,
+  "fonts": "family=Sora:wght@400;600;700&family=Inter:wght@400;500;600",
+  "accent": {
+    "light": "#5a3df0",
+    "dark": "#9a86ff"
+  },
+  "swatch": {
+    "light": [
+      "#edeeff",
+      "#0e1030",
+      "#5a3df0"
+    ],
+    "dark": [
+      "#07061a",
+      "#ffffff",
+      "#9a86ff"
+    ]
+  }
+}

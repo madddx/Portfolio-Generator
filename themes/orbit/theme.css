@@ -1,0 +1,87 @@
+/* Orbit — everything revolves around you. Rings with a planet circle the profile photo and tilt toward the cursor,
+   concentric rings drift behind the page, and projects sit on a 3D carousel you can scroll, drag or flick with the arrow keys.
+   The carousel and the tilt come from theme.js; this file is how it all looks (and is still a tidy scroll row without it). */
+
+:root[data-style="orbit"] {
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --radius: 20px; --radius-sm: 12px; --radius-pill: 999px;
+  --maxw: 1140px; --card-pad: 1.25rem; --nav-h: 62px;
+  --tx: 0; --ty: 0; --px: 0; --py: 0;
+}
+:root[data-style="orbit"][data-mode="dark"] {
+  --bg: #060912; --bg-alt: #060912; --surface: #0e1426; --surface-2: #151d36; --border: #2a355c;
+  --text: #d3daf0; --text-2: #9aa6c8; --heading: #ffffff;
+  --accent: #c6ff3d; --accent-ink: #101800; --ring: rgba(198, 255, 61, .13); --glow: rgba(198, 255, 61, .18);
+}
+:root[data-style="orbit"][data-mode="light"] {
+  --bg: #eef2f8; --bg-alt: #eef2f8; --surface: #ffffff; --surface-2: #e4eaf4; --border: #c3cde2;
+  --text: #1f2a44; --text-2: #4b5878; --heading: #0a1128;
+  --accent: #2447ff; --accent-ink: #ffffff; --ring: rgba(36, 71, 255, .12); --glow: rgba(36, 71, 255, .16);
+}
+
+/* rings behind the page, drifting a little against the cursor */
+[data-style="orbit"] body { background: var(--bg); }
+[data-style="orbit"] body::before { content: ''; position: fixed; inset: -10%; z-index: 0; pointer-events: none;
+  background: repeating-radial-gradient(circle at 82% 18%, transparent 0 118px, var(--ring) 119px 120px), radial-gradient(60% 50% at 80% 10%, var(--glow), transparent 70%);
+  transform: translate3d(calc(var(--px) * -28px), calc(var(--py) * -22px), 0); }
+[data-style="orbit"] #app, [data-style="orbit"] .site-nav { position: relative; z-index: 1; }
+[data-style="orbit"] .site-nav { position: sticky; background: color-mix(in srgb, var(--bg) 78%, transparent); }
+[data-style="orbit"] .section, [data-style="orbit"] .section:nth-of-type(even) { background: transparent; }
+[data-style="orbit"] .brand { font-weight: 800; letter-spacing: -.02em; }
+[data-style="orbit"] .brand-mark { border-radius: 50%; }
+[data-style="orbit"] .nav-links a { font-weight: 500; }
+[data-style="orbit"] .btn, [data-style="orbit"] .icon-btn { border-radius: 999px; }
+[data-style="orbit"] .icon-btn { border-radius: 50%; }
+
+/* hero: the photo is a planet with two rings. One ring passes behind it, one in front, so they read as 3D. */
+[data-style="orbit"] .hero-inner { align-items: center; }
+[data-style="orbit"] .hero-name { font-weight: 800; font-size: clamp(2.8rem, 7vw, 5.6rem); letter-spacing: -.05em; line-height: .95; }
+[data-style="orbit"] .hero-role { color: var(--accent-text); font-weight: 600; }
+[data-style="orbit"] .badge { background: transparent; border-color: var(--border); color: var(--heading); }
+[data-style="orbit"] .hero-stats dd { font-family: var(--font-display); font-weight: 800; font-size: 2.1rem; letter-spacing: -.03em; }
+[data-style="orbit"] .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 12px 34px -14px var(--accent); }
+[data-style="orbit"] .social { border-radius: 50%; }
+[data-style="orbit"] .hero-photo { position: relative; aspect-ratio: 1; max-width: 340px; margin: 0 auto; border-radius: 50%; overflow: visible; background: none; border: 0;
+  transform: perspective(1000px) rotateY(calc(var(--tx) * 14deg)) rotateX(calc(var(--ty) * -11deg)); transition: transform .12s linear; }
+[data-style="orbit"] .hero-photo img { border-radius: 50%; box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--border), 0 40px 80px -30px var(--glow); }
+[data-style="orbit"] .hero-photo--mono { background: var(--accent); color: var(--accent-ink); }
+[data-style="orbit"] .hero-photo::before, [data-style="orbit"] .hero-photo::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+[data-style="orbit"] .hero-photo::before { inset: -24% -34%; z-index: -1; border: 1.5px solid color-mix(in srgb, var(--accent) 70%, transparent); background: radial-gradient(circle at 50% 0, var(--accent) 0 7px, transparent 8px); animation: orbit-spin-a 16s linear infinite; }
+[data-style="orbit"] .hero-photo::after { inset: -10% -48%; z-index: 2; border: 1.5px solid color-mix(in srgb, var(--heading) 28%, transparent); background: radial-gradient(circle at 50% 100%, var(--heading) 0 5px, transparent 6px); animation: orbit-spin-b 23s linear infinite; clip-path: inset(50% 0 0 0); }
+@keyframes orbit-spin-a { from { transform: perspective(900px) rotateX(74deg) rotateY(-12deg) rotateZ(0deg); } to { transform: perspective(900px) rotateX(74deg) rotateY(-12deg) rotateZ(360deg); } }
+@keyframes orbit-spin-b { from { transform: perspective(900px) rotateX(72deg) rotateY(16deg) rotateZ(360deg); } to { transform: perspective(900px) rotateX(72deg) rotateY(16deg) rotateZ(0deg); } }
+
+/* headings, cards */
+[data-style="orbit"] .sec-title { font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 800; letter-spacing: -.045em; }
+[data-style="orbit"] .sec-title::after { content: ''; display: inline-block; width: .42em; height: .42em; margin-left: .25em; border: .09em solid var(--accent-text); border-radius: 50%; vertical-align: .02em; }
+[data-style="orbit"] :is(.edu-item, .cert-card, .award, .link-card, .pub, .tl-item, .contact-form, .chip) { background: var(--surface); border-color: var(--border); }
+[data-style="orbit"] :is(.edu-item, .cert-card, .award, .link-card, .pub) { transition: border-color .2s, box-shadow .2s; }
+[data-style="orbit"] :is(.edu-item, .cert-card, .award, .link-card, .pub):hover { border-color: var(--accent-text); box-shadow: 0 0 0 4px var(--glow); }
+[data-style="orbit"] .timeline { border-left: 1px dashed var(--border); }
+[data-style="orbit"] .tl-item::before { background: var(--bg); border: 2px solid var(--accent-text); box-shadow: 0 0 0 5px var(--glow); }
+[data-style="orbit"] .tl-role { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
+[data-style="orbit"] .tl-period { color: var(--accent-text); font-weight: 600; }
+[data-style="orbit"] .tags li { background: transparent; border: 1px solid var(--border); color: var(--heading); }
+[data-style="orbit"] .skill-group h3 { color: var(--heading); font-family: var(--font-display); font-weight: 700; }
+[data-style="orbit"] .link-icon, [data-style="orbit"] .ci-icon { border-radius: 50%; background: var(--surface-2); }
+[data-style="orbit"] .pub-year { color: var(--accent-text); font-family: var(--font-display); font-weight: 700; }
+[data-style="orbit"] .contact-form input, [data-style="orbit"] .contact-form textarea { background: var(--bg); border-color: var(--border); }
+
+/* ── the carousel ── */
+[data-style="orbit"] .section--projects .section-inner { max-width: none; padding: 0; }
+[data-style="orbit"] .section--projects .sec-title { max-width: var(--maxw); margin-left: auto; margin-right: auto; padding: 0 1.25rem; }
+[data-style="orbit"] .section--projects { overflow: hidden; }
+[data-style="orbit"] .proj-grid { position: relative; display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2.2rem calc(50% - min(39vw, 190px)) 2.8rem; scrollbar-width: none; outline-offset: -6px; cursor: grab; }
+[data-style="orbit"] .proj-grid::-webkit-scrollbar { display: none; }
+[data-style="orbit"] .proj-grid.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+[data-style="orbit"] .proj-card { flex: 0 0 min(78vw, 380px); scroll-snap-align: center; background: var(--surface); border-color: var(--border); border-radius: 24px; box-shadow: 0 40px 70px -40px rgba(0, 0, 0, .7); will-change: transform; user-select: none; }
+[data-style="orbit"] .proj-img { margin: 8px 8px 0; border-radius: 18px; }
+[data-style="orbit"] .proj-body h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.03em; }
+[data-style="orbit"] .site-footer { background: transparent; }
+@media (max-width: 820px) { [data-style="orbit"] .hero-photo { max-width: 230px; } [data-style="orbit"] .hero-photo::before { inset: -22% -30%; } [data-style="orbit"] .hero-photo::after { inset: -8% -40%; } }
+[data-style="orbit"] .hero { overflow-x: clip; }
+[data-style="orbit"] .nav-inner { gap: .75rem; }
+[data-style="orbit"] .brand { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+[data-style="orbit"] .nav-tools { flex-shrink: 0; }
+@media (max-width: 520px) { [data-style="orbit"] .brand { font-size: .92rem; } }

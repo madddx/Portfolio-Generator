@@ -1,0 +1,24 @@
+{
+  "id": "orbit",
+  "name": "Orbit",
+  "blurb": "A planet-and-rings hero that tilts with your cursor, and projects on a 3D carousel you can drag.",
+  "released": "2026-11-23",
+  "order": 100,
+  "fonts": "family=Syne:wght@600;700;800&family=Outfit:wght@400;500;600",
+  "accent": {
+    "light": "#2447ff",
+    "dark": "#c6ff3d"
+  },
+  "swatch": {
+    "light": [
+      "#eef2f8",
+      "#0a1128",
+      "#2447ff"
+    ],
+    "dark": [
+      "#060912",
+      "#ffffff",
+      "#c6ff3d"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "deck",
+  "name": "Deck",
+  "blurb": "Sections are sheets in a 3D stack. Scroll and each one folds back while the next tilts up into place.",
+  "released": "2026-11-23",
+  "order": 100,
+  "fonts": "family=Inter+Tight:wght@400;500;600;700",
+  "accent": {
+    "light": "#b02d00",
+    "dark": "#ff6a2b"
+  },
+  "swatch": {
+    "light": [
+      "#dcdcd8",
+      "#0c0c0f",
+      "#c93500"
+    ],
+    "dark": [
+      "#050506",
+      "#ffffff",
+      "#ff6a2b"
+    ]
+  }
+}
