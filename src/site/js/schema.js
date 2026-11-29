@@ -133,6 +133,8 @@
            'window.PORTFOLIO_DATA = ' + JSON.stringify(data, null, 2) + ';\n';
   }
 
-  root.PF = { STYLES: STYLES, SECTIONS: SECTIONS, SOCIALS: SOCIALS, emptyData: emptyData, normalize: normalize,
+  // "New" badge: only the 3 newest themes, and only for 30 days after release (STYLES is sorted newest first at build time).
+  function isNew(def) { return !!def.released && STYLES.indexOf(def) > -1 && STYLES.indexOf(def) < 3 && (Date.now() - new Date(def.released).getTime()) < 30 * 864e5; }
+  root.PF = { isNew: isNew, STYLES: STYLES, SECTIONS: SECTIONS, SOCIALS: SOCIALS, emptyData: emptyData, normalize: normalize,
               parseDataFile: parseDataFile, serializeDataFile: serializeDataFile, skillIcon: skillIcon, urlIcon: urlIcon };
 })(typeof window !== 'undefined' ? window : globalThis);

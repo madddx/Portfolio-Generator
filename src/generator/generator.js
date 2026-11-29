@@ -49,7 +49,7 @@ window.PFCatalog.ready(function () {
     f['admin.html'] = T['admin.html'];
     f['portfolio-data.js'] = PF.serializeDataFile(data);
     ['css/base.css', 'js/schema.js', 'js/renderer.js'].forEach(function (p) { f[p] = T[p]; });
-    PF.STYLES.forEach(function (s) { f['css/themes/' + s.id + '.css'] = T['css/themes/' + s.id + '.css']; });
+    PF.STYLES.forEach(function (s) { f['css/themes/' + s.id + '.css'] = T['css/themes/' + s.id + '.css']; if (s.hasJs && T['js/themes/' + s.id + '.js']) f['js/themes/' + s.id + '.js'] = T['js/themes/' + s.id + '.js']; });
     f['README.txt'] = readme(data.hero.name);
     f['assets/README.txt'] = 'Optional: put extra images here and refer to them as assets/your-image.jpg in the admin page.\nImages you upload in the editor are stored inside portfolio-data.js, so this folder can stay empty.\n';
     return f;

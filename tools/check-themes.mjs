@@ -38,7 +38,7 @@ export function checkTheme(dir) {
   if (!meta.name || meta.name.length > 24) E('name is required (max 24 chars)');
   if (/^\s*todo/i.test(meta.blurb || '')) E('blurb still says TODO — write one friendly sentence about how the style feels');
   if (!meta.blurb || meta.blurb.length > 130) E('blurb is required (max 130 chars) — one friendly sentence on what the style feels like');
-  if (!/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(meta.released || '')) E('released must be YYYY-MM-DD (optionally with a time: YYYY-MM-DDTHH:MM)');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.released || '')) E('released must be YYYY-MM-DD');
   if (!/^family=/.test(meta.fonts || '')) E('fonts must be a Google Fonts query, e.g. "family=Inter:wght@400;600"');
   for (const m of ['light', 'dark']) {
     if (!HEX.test(meta.accent?.[m] || '')) E(`accent.${m} must be a hex colour`);
@@ -59,6 +59,16 @@ export function checkTheme(dir) {
   const imp = (css.match(/!important/g) || []).length; if (imp > 3) W(`${imp} uses of !important — prefer more specific selectors`);
   if (/url\(\s*['"]?https?:/i.test(css)) W('theme.css loads an external URL; keep themes self-contained (fonts go in theme.json)');
 
+  if (fs.existsSync(f('theme.js'))) {   // optional: interactive behaviour (3D tilt, parallax …)
+    const js = fs.readFileSync(f('theme.js'), 'utf8'), bare = js.replace(/\/\*[\s\S]*?\*\/|(^|[^:])\/\/.*$/gm, '$1');
+    try { new Function(js); } catch (e) { E('theme.js has a syntax error: ' + e.message); }
+    if (js.length > 30000) E('theme.js is over 30 KB; keep effects small');
+    if (!new RegExp(`PFThemes\\.register\\(\\s*['"]${id}['"]`).test(js)) E(`theme.js must call PFThemes.register('${id}', function (ctx) { … return stop; })`);
+    for (const [re, why] of [[/\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|importScripts)\b/, 'network calls'], [/\beval\s*\(|new\s+Function|document\.write/, 'eval / document.write'], [/\b(localStorage|sessionStorage|indexedDB)\b|document\.cookie/, 'storage / cookies'], [/\bimport\s*\(|<script|\bhttps?:\/\//, 'external code or URLs'], [/\.innerHTML\s*=|insertAdjacentHTML/, 'innerHTML (build elements with createElement instead)']])
+      if (re.test(bare)) E(`theme.js must not use ${why}`);
+    if (!/prefers-reduced-motion|reduceMotion/.test(js)) E('theme.js must respect ctx.reduceMotion (people who turn off motion should get a still page)');
+    if (!/removeEventListener|cancelAnimationFrame/.test(js)) W('theme.js never removes its listeners; return a stop function that does');
+  }
   const need = ['--bg', '--surface', '--border', '--text', '--text-2', '--heading', '--accent', '--accent-ink'];
   const notes = [];
   for (const mode of ['light', 'dark']) {

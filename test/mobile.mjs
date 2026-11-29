@@ -1,6 +1,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import { serve, installAssetRoutes } from './helpers.mjs';
+import { execFileSync } from 'node:child_process'; execFileSync('node', ['test/site-shots.mjs', 'aurora'], { stdio: 'ignore' });   // refresh build/site-test from the latest build
 const root = path.resolve('build/site-test'); const data = JSON.parse(fs.readFileSync(root + '/sample.json', 'utf8'));
 const { srv, url } = await serve(root); const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 1 }); await installAssetRoutes(ctx);

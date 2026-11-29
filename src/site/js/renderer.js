@@ -293,6 +293,26 @@
     fav.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
   }
 
+  // ── theme scripts: a theme folder may also ship theme.js (3D tilt, parallax…). It registers itself with PFThemes.register(id, init);
+  //    init(ctx) starts the effect and returns a function that stops it. Switching themes stops the old one first.
+  var themeReg = {}, themeStop = null, themeWanted = null, reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var PFThemes = window.PFThemes = window.PFThemes || {};
+  function stopThemeScript() { if (themeStop) { try { themeStop(); } catch (e) {} themeStop = null; } }
+  function startThemeScript(id) {
+    stopThemeScript(); if (id !== themeWanted || !themeReg[id]) return;
+    try { themeStop = themeReg[id]({ reduceMotion: reduceMotion, preview: previewing, root: document.documentElement }) || null; } catch (e) { if (window.console) console.error('theme script', id, e); }
+  }
+  PFThemes.register = function (id, init) { themeReg[id] = init; startThemeScript(id); };
+  function themeScript(def) {
+    themeWanted = def.id;
+    if (!def.hasJs) return stopThemeScript();
+    if (themeReg[def.id]) return themeStop ? 0 : startThemeScript(def.id);
+    var inline = document.querySelector('script[data-theme-js="' + def.id + '"]');
+    if (inline) { try { (new Function(inline.textContent))(); } catch (e) { if (window.console) console.error('theme script', def.id, e); } return; }
+    if (document.querySelector('script[data-theme-src="' + def.id + '"]')) return;
+    var s = document.createElement('script'); s.src = 'js/themes/' + def.id + '.js'; s.setAttribute('data-theme-src', def.id); document.head.appendChild(s);
+  }
+
   function render(raw) {
     var d = PF.normalize(raw);
     var def = styleDef(d.design.style);
@@ -307,6 +327,7 @@
         if (previewing) window.scrollTo(0, y);
         startTyping(); watchSections();
       }
+      themeScript(def);
       fitNav(); setTimeout(fitNav, 350);   // again once the new style's fonts have changed the text widths
       setMeta(d);
       document.documentElement.classList.remove('pf-loading');

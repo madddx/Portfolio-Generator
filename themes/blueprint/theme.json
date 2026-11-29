@@ -2,7 +2,7 @@
   "id": "blueprint",
   "name": "Blueprint",
   "blurb": "Drafting-sheet precision. Graph-paper background, ruled cards and every title drawn like a dimension line.",
-  "released": "2026-11-22",
+  "released": "2026-11-15",
   "order": 100,
   "fonts": "family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500",
   "accent": {

@@ -7,8 +7,8 @@
   function finish() { done = true; waiting.splice(0).forEach(function (f) { f(); }); }
   function apply(list) {
     if (!Array.isArray(list) || !list.length) return;
-    Object.keys(T).forEach(function (k) { if (/^css\/themes\//.test(k)) delete T[k]; });
-    var styles = list.map(function (t) { T['css/themes/' + t.id + '.css'] = t.css; var c = {}; for (var k in t) if (k !== 'css') c[k] = t[k]; return c; });
+    Object.keys(T).forEach(function (k) { if (/^(css|js)\/themes\//.test(k)) delete T[k]; });
+    var styles = list.map(function (t) { T['css/themes/' + t.id + '.css'] = t.css; if (t.js) T['js/themes/' + t.id + '.js'] = t.js; var c = {}; for (var k in t) if (k !== 'css' && k !== 'js') c[k] = t[k]; return c; });
     PF.STYLES.length = 0; Array.prototype.push.apply(PF.STYLES, styles);
     source = 'server';
   }
