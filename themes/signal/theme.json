@@ -1,0 +1,13 @@
+{
+  "id": "signal",
+  "name": "Signal",
+  "blurb": "A faithful take on Madhesh's own site: deep navy, cyan and green glow, a grid backdrop, and a profile card with a gradient edge.",
+  "released": "2026-12-03",
+  "order": 100,
+  "fonts": "family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500",
+  "accent": { "light": "#0a6f94", "dark": "#00d4ff" },
+  "swatch": {
+    "light": ["#f1f6fa", "#0b1620", "#0a6f94"],
+    "dark": ["#080c10", "#f0f5ff", "#00d4ff"]
+  }
+}

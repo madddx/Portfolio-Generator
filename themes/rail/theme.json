@@ -1,0 +1,13 @@
+{
+  "id": "rail",
+  "name": "Rail",
+  "blurb": "A fixed profile sidebar on the left while your sections scroll past on the right. Calm, editorial, easy to read.",
+  "released": "2026-12-03",
+  "order": 100,
+  "fonts": "family=Instrument+Serif&family=Manrope:wght@400;500;600;700",
+  "accent": { "light": "#b4540a", "dark": "#f2a541" },
+  "swatch": {
+    "light": ["#f6f5f1", "#12333a", "#b4540a"],
+    "dark": ["#0d1517", "#f3efe6", "#f2a541"]
+  }
+}

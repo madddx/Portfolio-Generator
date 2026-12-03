@@ -1,0 +1,61 @@
+/* Rail — a fixed profile sidebar (the hero) with the sections scrolling beside it. Stacks on narrow screens. */
+:root[data-style="rail"] {
+  --font-display: 'Instrument Serif', Georgia, serif; --font-body: 'Manrope', system-ui, sans-serif;
+  --radius: 10px; --radius-sm: 6px; --radius-pill: 999px; --maxw: 820px; --rail-w: 380px; --section-pad: clamp(48px, 6vw, 84px);
+}
+:root[data-style="rail"][data-mode="light"] {
+  --bg: #f6f5f1; --bg-alt: #f6f5f1; --surface: #ffffff; --surface-2: #edebe4; --border: #dcd9cf;
+  --text: #2e3a3d; --text-2: #566266; --heading: #10282d; --accent: #b4540a; --accent-ink: #ffffff; --accent-text: #9a4607;
+  --rail-bg: #12333a; --rail-text: #cfdcdc; --rail-head: #f4f1e8; --rail-acc: #f2a541; --rail-line: rgba(255,255,255,.16);
+}
+:root[data-style="rail"][data-mode="dark"] {
+  --bg: #0d1517; --bg-alt: #0d1517; --surface: #141f22; --surface-2: #1b2a2e; --border: #263539;
+  --text: #cbd6d6; --text-2: #92a3a5; --heading: #f3efe6; --accent: #f2a541; --accent-ink: #1c1203; --accent-text: #f2a541;
+  --rail-bg: #0a2a30; --rail-text: #b9c9ca; --rail-head: #f3efe6; --rail-acc: #f2a541; --rail-line: rgba(255,255,255,.14);
+}
+[data-style="rail"] body { background: var(--bg); }
+[data-style="rail"] .site-nav { background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+[data-style="rail"] .brand { font-family: var(--font-display); font-size: 1.4rem; }
+[data-style="rail"] .nav-inner { max-width: none; margin: 0; padding-left: calc(var(--rail-w) + clamp(28px, 5vw, 72px)); padding-right: 24px; }
+
+/* The layout: hero is a sticky left column, every section sits in the right column */
+[data-style="rail"] main { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); align-items: start; }
+[data-style="rail"] main > .hero { grid-column: 1; grid-row: 1 / span 30; position: sticky; top: 0; height: 100vh; min-height: 0; padding: calc(var(--nav-h) + 24px) 32px 28px; background: var(--rail-bg); color: var(--rail-text); display: flex; align-items: flex-start; overflow-y: auto; z-index: 3; }
+[data-style="rail"] main > .section { grid-column: 2; padding-left: clamp(28px, 5vw, 72px); padding-right: clamp(20px, 5vw, 64px); background: transparent; }
+[data-style="rail"] main > .section > .section-inner { max-width: var(--maxw); margin: 0; padding: 0; }
+[data-style="rail"] .hero-inner { display: flex; flex-direction: column; gap: 18px; width: 100%; padding: 0; margin: 0; }
+[data-style="rail"] .hero-text { order: 2; display: flex; flex-direction: column; gap: 10px; }
+[data-style="rail"] .hero-photo { order: 1; margin: 0; width: 132px; height: 132px; padding: 0; background: none; border: 0; box-shadow: none; }
+[data-style="rail"] .hero-photo img, [data-style="rail"] .hero-photo--mono { width: 132px; height: 132px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--rail-acc); }
+[data-style="rail"] .hero-kicker { color: var(--rail-acc); font-size: .8rem; font-weight: 600; letter-spacing: .02em; }
+[data-style="rail"] .hero-name { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 3.4vw, 3.3rem); line-height: 1; color: var(--rail-head); letter-spacing: -.01em; }
+[data-style="rail"] .hero-role { font-size: 1.02rem; font-weight: 600; color: var(--rail-acc); }
+[data-style="rail"] .hero-bio { font-size: .92rem; line-height: 1.6; color: var(--rail-text); }
+[data-style="rail"] .badge { background: transparent; border: 1px solid var(--rail-line); color: var(--rail-text); font-size: .76rem; }
+[data-style="rail"] .hero-stats { border-top: 1px solid var(--rail-line); padding-top: 14px; gap: 22px; }
+[data-style="rail"] .hero-stats dd { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--rail-head); margin: 0; }
+[data-style="rail"] .hero-stats dt { color: var(--rail-text); font-size: .76rem; }
+[data-style="rail"] .btn { border-radius: 8px; font-weight: 600; }
+[data-style="rail"] .hero .btn--primary { background: var(--rail-acc); border-color: var(--rail-acc); color: #1c1203; }
+[data-style="rail"] .hero .btn:not(.btn--primary) { color: var(--rail-head); border-color: var(--rail-line); background: transparent; }
+[data-style="rail"] .hero .social { color: var(--rail-text); border-color: var(--rail-line); background: transparent; }
+[data-style="rail"] .hero .social:hover { color: var(--rail-acc); border-color: var(--rail-acc); }
+
+/* Content */
+[data-style="rail"] .sec-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 4.6vw, 3.6rem); line-height: 1; letter-spacing: -.01em; color: var(--heading); }
+[data-style="rail"] .sec-title::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 14px; background: var(--accent); border-radius: 2px; }
+[data-style="rail"] .section + .section { border-top: 1px solid var(--border); }
+[data-style="rail"] .proj-card, [data-style="rail"] .edu-item, [data-style="rail"] .cert-card, [data-style="rail"] .award, [data-style="rail"] .link-card, [data-style="rail"] .pub, [data-style="rail"] .contact-form, [data-style="rail"] .tl-item { background: var(--surface); border: 1px solid var(--border); box-shadow: none; }
+[data-style="rail"] .proj-card h3, [data-style="rail"] .tl-role { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; color: var(--heading); }
+[data-style="rail"] .proj-card:hover, [data-style="rail"] a.cert-card:hover, [data-style="rail"] a.link-card:hover { border-color: var(--accent); text-decoration: none; }
+[data-style="rail"] .tl-org { color: var(--accent-text); font-weight: 600; }
+[data-style="rail"] .chip, [data-style="rail"] .tags li { background: var(--surface-2); border: 0; border-radius: 6px; }
+[data-style="rail"] .site-footer { margin-left: var(--rail-w); }
+@media (max-width: 1000px) { [data-style="rail"] { --rail-w: 320px; } }
+@media (max-width: 820px) {
+  [data-style="rail"] main { display: block; }
+  [data-style="rail"] main > .hero { position: relative; height: auto; overflow: visible; padding-top: calc(var(--nav-h) + 28px); }
+  [data-style="rail"] .nav-inner { padding: 0 1.25rem; }
+  [data-style="rail"] main > .section { padding-left: 20px; padding-right: 20px; }
+  [data-style="rail"] .site-footer { margin-left: 0; }
+}
