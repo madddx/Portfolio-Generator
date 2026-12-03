@@ -1,5 +1,5 @@
-/* Flux — kinetic motion. Letters lift near the cursor, panes built from your own content drift over the hero, ticker bands
-   speed up with scrolling, sections slide in, cards tilt. Plain DOM + CSS variables; nothing is stored or sent anywhere.
+/* Flux — kinetic motion. Letters lift near the cursor, panes built from your own content drift over the hero, 
+   sections slide in, cards tilt. Plain DOM + CSS variables; nothing is stored or sent anywhere.
    Everything it adds is removed by stop(). Does nothing at all for "reduce motion". */
 PFThemes.register('flux', function (ctx) {
   if (ctx.reduceMotion) return null;
@@ -11,7 +11,7 @@ PFThemes.register('flux', function (ctx) {
   function all(sel, from) { return Array.prototype.slice.call((from || doc).querySelectorAll(sel)); }
   function texts(sel, max) { var seen = {}, out = []; all(sel).forEach(function (n) { var t = (n.textContent || '').trim(); if (t && t.length < 40 && !seen[t]) { seen[t] = 1; out.push(t); } }); return out.slice(0, max); }
 
-  var hero = doc.querySelector('.hero'), name = doc.querySelector('.hero-name'), chars = [], panes = [], bands = [], tilts = [], parallax = [], titles = [];
+  var hero = doc.querySelector('.hero'), name = doc.querySelector('.hero-name'), chars = [], panes = [], tilts = [], parallax = [], titles = [];
 
   /* 1 ─ Split the name into letters (the label keeps it readable for screen readers) */
   if (name && !name.querySelector('.fx-ch')) {
@@ -47,21 +47,6 @@ PFThemes.register('flux', function (ctx) {
       p.style.setProperty('--l', slots[i][0] + '%'); p.style.setProperty('--t', slots[i][1] + '%'); p.style.setProperty('--r', ((i * 37) % 17 - 8) + 'deg');
       if (!sp.img) p.style.setProperty('--w', (110 + (i * 23) % 60) + 'px');
       panes.push({ n: p, d: 18 + (i * 7) % 22, ph: i * 1.7, k: .25 + (i % 4) * .22 });
-    });
-  }
-
-  /* 3 ─ Ticker bands */
-  var firstSection = doc.querySelector('main > .section');
-  if (firstSection) {
-    var wrap = el('div', 'fx-marquee'); wrap.setAttribute('aria-hidden', 'true');
-    firstSection.parentNode.insertBefore(wrap, firstSection); added.push(wrap);
-    var A = (texts('.section--skills .chip, .section--skills .tags li', 12)), B = texts('.section--projects .proj-card h3', 8);
-    var nm = name ? (name.getAttribute('aria-label') || name.textContent) : '';
-    if (!A.length) A = [role || nm || 'Portfolio']; if (!B.length) B = [nm || 'Portfolio', role || 'Open to work'];
-    [[A, 'a', -1], [B, 'b', 1]].forEach(function (cfg) {
-      var band = el('div', 'fx-band fx-band--' + cfg[1], null, wrap), track = el('div', 'fx-track', null, band);
-      for (var r = 0; r < 12; r++) cfg[0].forEach(function (t) { el('span', null, t, track); });
-      bands.push({ track: track, dir: cfg[2], x: 0, unit: 0, n: cfg[0].length });
     });
   }
 
@@ -116,13 +101,6 @@ PFThemes.register('flux', function (ctx) {
         chars[i].style.setProperty('--lift', v.toFixed(3));
       }
     }
-    var skew = Math.max(-10, Math.min(10, vel * -.5)); 
-    bands.forEach(function (b) {
-      if (!b.unit) { var kids = b.track.children; if (kids.length > b.n) b.unit = kids[b.n].offsetLeft - kids[0].offsetLeft; if (!b.unit) return; }
-      b.x += b.dir * (.9 + Math.abs(vel) * .6) * (vel < 0 ? -1 : 1);
-      var w = b.unit; b.x = ((b.x % w) + w) % w; b.track.style.transform = 'translateX(' + (-b.x).toFixed(1) + 'px)';
-    });
-    if (bands.length) bands[0].track.parentNode.parentNode.style.setProperty('--fx-skew', skew.toFixed(2) + 'deg');
     titles.forEach(function (n) { var r = n.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; n.style.setProperty('--fx-x', (((r.top + r.height / 2) / vh - .5) * 90).toFixed(1) + 'px'); });
     parallax.forEach(function (n, i) { var r = n.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return; n.style.setProperty('--fx-y', ((((r.top + r.height / 2) / vh) - .5) * (i % 2 ? -26 : 26)).toFixed(1) + 'px'); });
     cx += (mx - cx) * .14; cy += (my - cy) * .14;

@@ -1,7 +1,7 @@
 {
   "id": "flux",
   "name": "Flux",
-  "blurb": "Nothing sits still. Floating panes drift across the hero, ticker bands speed up as you scroll, and every section slides in.",
+  "blurb": "Nothing sits still. Floating panes drift across the hero, letters light up near your cursor, and every section slides in.",
   "released": "2026-12-03",
   "order": 100,
   "fonts": "family=Anton&family=Space+Grotesk:wght@400;500;600",

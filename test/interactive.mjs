@@ -48,14 +48,12 @@ ok(await p.$eval('.proj-grid', e => e.scrollLeft) > before + 100, 'orbit: arrow 
 ok(await p.$eval('.proj-grid', e => e.getAttribute('aria-label') && e.tabIndex === 0), 'orbit: carousel is keyboard-focusable and labelled');
 await p.close();
 
-// Flux: split name, floating panes, ticker bands, reveals; restored by reduce-motion
+// Flux: split name, floating panes, reveals; restored by reduce-motion
 use('flux'); p = await open(ctx); await p.waitForTimeout(900);
 ok(await p.evaluate(() => document.querySelector('.hero-name').getAttribute('aria-label') && document.querySelectorAll('.hero-name .fx-ch').length > 4), 'flux: name is split into letters and stays labelled');
 ok(await p.evaluate(() => document.querySelectorAll('.fx-pane').length >= 3), 'flux: floating panes are built from the content');
 const pn0 = await p.$eval('.fx-pane', e => e.style.getPropertyValue('--fx-px')); await p.waitForTimeout(700);
 ok(pn0 !== await p.$eval('.fx-pane', e => e.style.getPropertyValue('--fx-px')), 'flux: panes keep drifting');
-const bx0 = await p.$eval('.fx-track', e => e.style.transform); await p.waitForTimeout(500);
-ok(bx0 !== await p.$eval('.fx-track', e => e.style.transform), 'flux: ticker band moves');
 await p.mouse.move(300, 300); await p.waitForTimeout(500);
 ok(await p.evaluate(() => [...document.querySelectorAll('.fx-ch')].some(c => parseFloat(c.style.getPropertyValue('--lift')) > .2)), 'flux: letters lift near the cursor');
 await p.evaluate(() => document.querySelector('.section--projects').scrollIntoView()); await p.waitForTimeout(1200);
