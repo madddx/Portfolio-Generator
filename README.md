@@ -71,7 +71,7 @@ Words, photos, section order and colours are kept.
 
 ## 4. The themes
 
-13 themes, each in light and dark. The three newest carry a **New** badge for 30 days. Compare them all side by side on `/gallery.html` of your live site. Themes marked **3D** also move: see section 6.
+14 themes, each in light and dark. The three newest carry a **New** badge for 30 days. Compare them all side by side on `/gallery.html` of your live site. Themes marked **3D** also move: see section 6.
 
 ![All themes, light](docs/img/themes-light.jpg)
 
@@ -81,6 +81,7 @@ Words, photos, section order and colours are kept.
 | --- | --- | --- |
 | **Deck** (3D)<br>Sections are sheets in a 3D stack. Scroll and each one folds back while the next tilts up into place.<br>`themes/deck/` | ![Deck light](docs/img/themes/deck-light.jpg) | ![Deck dark](docs/img/themes/deck-dark.jpg) |
 | **Orbit** (3D)<br>A planet-and-rings hero that tilts with your cursor, and projects on a 3D carousel you can drag.<br>`themes/orbit/` | ![Orbit light](docs/img/themes/orbit-light.jpg) | ![Orbit dark](docs/img/themes/orbit-dark.jpg) |
+| **Flux** (motion)<br>A kinetic poster: floating panes built from your own content, ticker bands that speed up as you scroll, letters that light up near the cursor.<br>`themes/flux/` | ![Flux light](docs/img/themes/flux-light.jpg) | ![Flux dark](docs/img/themes/flux-dark.jpg) |
 | **Prism** (3D)<br>Glass panes floating in 3D. The scene follows your cursor, the photo and cards tilt toward you.<br>`themes/prism/` | ![Prism light](docs/img/themes/prism-light.jpg) | ![Prism dark](docs/img/themes/prism-dark.jpg) |
 | **Cinema**<br>A film title sequence. A full-screen opening still, credit-style headings and projects that scroll sideways like a film strip.<br>`themes/cinema/` | ![Cinema light](docs/img/themes/cinema-light.jpg) | ![Cinema dark](docs/img/themes/cinema-dark.jpg) |
 | **Bento**<br>A grid of colourful tiles in different sizes with a floating pill menu. Feels like a dashboard made just for you.<br>`themes/bento/` | ![Bento light](docs/img/themes/bento-light.jpg) | ![Bento dark](docs/img/themes/bento-dark.jpg) |
@@ -124,7 +125,7 @@ How the sync works: `npm run build` runs the checks, then writes `dist/themes/in
 
 ## 6. 3D and interactive themes
 
-A theme folder may also contain **`theme.js`**. It adds behaviour that CSS cannot do: tilt toward the cursor, scroll-driven 3D, a draggable carousel. Prism, Deck and Orbit are the examples to copy.
+A theme folder may also contain **`theme.js`**. It adds behaviour that CSS cannot do: tilt toward the cursor, scroll-driven 3D, a draggable carousel. Prism, Deck, Orbit and Flux are the examples to copy.
 
 ```js
 PFThemes.register('sunrise', function (ctx) {

@@ -48,10 +48,24 @@ ok(await p.$eval('.proj-grid', e => e.scrollLeft) > before + 100, 'orbit: arrow 
 ok(await p.$eval('.proj-grid', e => e.getAttribute('aria-label') && e.tabIndex === 0), 'orbit: carousel is keyboard-focusable and labelled');
 await p.close();
 
+// Flux: split name, floating panes, ticker bands, reveals; restored by reduce-motion
+use('flux'); p = await open(ctx); await p.waitForTimeout(900);
+ok(await p.evaluate(() => document.querySelector('.hero-name').getAttribute('aria-label') && document.querySelectorAll('.hero-name .fx-ch').length > 4), 'flux: name is split into letters and stays labelled');
+ok(await p.evaluate(() => document.querySelectorAll('.fx-pane').length >= 3), 'flux: floating panes are built from the content');
+const pn0 = await p.$eval('.fx-pane', e => e.style.getPropertyValue('--fx-px')); await p.waitForTimeout(700);
+ok(pn0 !== await p.$eval('.fx-pane', e => e.style.getPropertyValue('--fx-px')), 'flux: panes keep drifting');
+const bx0 = await p.$eval('.fx-track', e => e.style.transform); await p.waitForTimeout(500);
+ok(bx0 !== await p.$eval('.fx-track', e => e.style.transform), 'flux: ticker band moves');
+await p.mouse.move(300, 300); await p.waitForTimeout(500);
+ok(await p.evaluate(() => [...document.querySelectorAll('.fx-ch')].some(c => parseFloat(c.style.getPropertyValue('--lift')) > .2)), 'flux: letters lift near the cursor');
+await p.evaluate(() => document.querySelector('.section--projects').scrollIntoView()); await p.waitForTimeout(1200);
+ok(await p.evaluate(() => !document.querySelector('.section--projects .fx-pre')), 'flux: sections slide in when reached');
+await p.close();
+
 // Reduce motion: nothing moves
 const rm = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); await installAssetRoutes(rm);
-for (const s of ['prism', 'deck', 'orbit']) { use(s); p = await open(rm); await p.mouse.move(900, 400); await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(600);
-  ok(await p.evaluate(() => !document.documentElement.style.getPropertyValue('--px') && !document.documentElement.style.getPropertyValue('--prog') && ![...document.querySelectorAll('main > .section, .proj-card')].some(e => e.style.transform)), s + ': reduce-motion keeps the page still'); await p.close(); }
+for (const s of ['prism', 'deck', 'orbit', 'flux']) { use(s); p = await open(rm); await p.mouse.move(900, 400); await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(600);
+  ok(await p.evaluate(() => !document.documentElement.style.getPropertyValue('--px') && !document.documentElement.style.getPropertyValue('--prog') && ![...document.querySelectorAll('main > .section, .proj-card')].some(e => e.style.transform) && !document.querySelector('.fx-pane, .fx-ch, .fx-pre')), s + ': reduce-motion keeps the page still'); await p.close(); }
 
 // the downloaded zip carries theme.js
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ti-')); const dist = await serve(path.resolve('dist')); const g = await (await b.newContext({ viewport: { width: 1280, height: 800 }, acceptDownloads: true })).newPage();
@@ -59,7 +73,7 @@ await g.goto(dist.url + '/generate.html'); await g.waitForSelector('.ed-nav'); a
 await g.click('.ed-link[data-id="design"]'); await g.click('.style:has-text("Orbit")'); await g.waitForTimeout(500);
 await g.click('#go-download'); const [dl] = await Promise.all([g.waitForEvent('download'), g.click('button:has-text("Download website")')]); await dl.saveAs(tmp + '/o.zip');
 const z = await req('jszip').loadAsync(fs.readFileSync(tmp + '/o.zip')); const names = Object.keys(z.files);
-ok(['prism', 'deck', 'orbit'].every(id => names.some(n => n.endsWith(`js/themes/${id}.js`))), 'zip includes js/themes for prism, deck and orbit');
+ok(['prism', 'deck', 'orbit', 'flux'].every(id => names.some(n => n.endsWith(`js/themes/${id}.js`))), 'zip includes js/themes for prism, deck, orbit and flux');
 ok(!names.some(n => /js\/themes\/(aurora|slate)\.js$/.test(n)), 'themes without a script add no js file');
 // and the unzipped site really runs it (files only, no server)
 const ex = path.join(tmp, 'site'); for (const n of names) { if (z.files[n].dir) continue; fs.mkdirSync(path.dirname(path.join(ex, n)), { recursive: true }); fs.writeFileSync(path.join(ex, n), await z.files[n].async('nodebuffer')); }
